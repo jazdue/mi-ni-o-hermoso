@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Archivo Clasificado - S.H.I.E.L.D.</title>
+    <style>
+        body {
+            background-color: #05070a;
+            background-image: radial-gradient(circle at center, #1a253a 0%, #05070a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Impact, sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+
+        .contenedor-principal {
+            text-align: center;
+            perspective: 1200px;
+        }
+
+        /* --- Escudo de Vibranium --- */
+        .escudo-vibranium {
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            position: relative;
+            cursor: pointer;
+            margin: 0 auto;
+            transition: all 0.4s ease;
+            transform-style: preserve-3d;
+            
+            background: 
+                /* Brillo metálico */
+                linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 100%),
+                /* Aros del escudo */
+                radial-gradient(circle, 
+                    #1b365d 0% 38%,   /* Centro Azul */
+                    #0a1a33 38% 40%,  /* Borde azul */
+                    #b91d2b 40% 60%,  /* Aro Rojo */
+                    #e0e0e0 60% 80%,  /* Aro Blanco */
+                    #b91d2b 80% 100%  /* Aro Rojo exterior */
+                );
+            
+            box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+            animation: flotar 4s ease-in-out infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- La Estrella (SVG para que no se mueva) --- */
+        .estrella-svg {
+            width: 140px;
+            height: 140px;
+            fill: #ffffff;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
+            pointer-events: none;
+        }
+
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0) rotateX(0deg); }
+            50% { transform: translateY(-20px) rotateX(5deg); }
+        }
+
+        .escudo-activo {
+            transform: scale(0.9) !important;
+            box-shadow: 0 0 80px rgba(255, 255, 255, 0.4) !important;
+        }
+
+        /* --- Mensaje --- */
+        #mensaje-secreto {
+            margin-top: 50px;
+            opacity: 0;
+            font-size: 2.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            transition: all 0.8s ease-out;
+            transform: translateY(20px);
+        }
+
+        #mensaje-secreto.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .highlight-rojo {
+            color: #e74c3c;
+            text-shadow: 0 0 15px rgba(231, 76, 60, 0.5);
+        }
+
+        .instruccion {
+            position: absolute;
+            bottom: 40px;
+            width: 100%;
+            text-align: center;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.3);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="musica-avengers" src="musica.mp3" preload="auto"></audio>
+
+    <div class="contenedor-principal">
+        <div class="escudo-vibranium" id="escudo" onclick="revelar()">
+            <svg class="estrella-svg" viewBox="0 0 24 24">
+                <path d="M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z" />
+            </svg>
+        </div>
+        
+        <div id="mensaje-secreto">
+            Si me necesitas ahí <span class="highlight-rojo">estaré</span>
+        </div>
+    </div>
+
+    <div class="instruccion">Presiona el escudo para activar</div>
+
+    <script>
+        function revelar() {
+            const escudo = document.getElementById('escudo');
+            const mensaje = document.getElementById('mensaje-secreto');
+            const musica = document.getElementById('musica-avengers');
+            const instruccion = document.querySelector('.instruccion');
+
+            escudo.classList.add('escudo-activo');
+            mensaje.classList.add('visible');
+            instruccion.style.display = 'none';
+
+            if (musica.paused) {
+                musica.play();
+            }
+
+            setTimeout(() => {
+                escudo.classList.remove('escudo-activo');
+            }, 200);
+        }
+    </script>
+
+</body>
+</html>
